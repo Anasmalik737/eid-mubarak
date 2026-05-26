@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eid ul Adha Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-pale: #f8eecc;
+    --night: #060d1f;
+    --deep: #0c1a38;
+    --mid: #162040;
+    --green-dark: #0d2b1a;
+    --green: #1a4d2e;
+    --green-light: #2d6a4f;
+    --cream: #fdf6e3;
+    --text-light: #f5ead0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--night);
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 5px; height: 5px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, #162040 0%, #060d1f 70%);
+  }
+
+  /* Stars canvas */
+  #starCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* Geometric pattern overlay */
+  .geo-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23c9a84c0d' stroke-width='0.5'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40Z' fill='none' stroke='%23c9a84c08' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+  }
+
+  /* Moon */
+  .moon-container {
+    position: absolute;
+    top: 60px;
+    right: 120px;
+    animation: moonFloat 6s ease-in-out infinite;
+  }
+  .moon-svg { filter: drop-shadow(0 0 24px rgba(201,168,76,0.5)); }
+  @keyframes moonFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Lantern string */
+  .lantern-row {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 130px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 40px;
+  }
+  .lantern-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+  }
+  .lantern-wrap:nth-child(1) { animation: swing 3.2s ease-in-out infinite 0s; }
+  .lantern-wrap:nth-child(2) { animation: swing 2.8s ease-in-out infinite 0.4s; }
+  .lantern-wrap:nth-child(3) { animation: swing 3.5s ease-in-out infinite 0.2s; }
+  .lantern-wrap:nth-child(4) { animation: swing 2.9s ease-in-out infinite 0.7s; }
+  .lantern-wrap:nth-child(5) { animation: swing 3.1s ease-in-out infinite 0.15s; }
+  .lantern-wrap:nth-child(6) { animation: swing 3.3s ease-in-out infinite 0.55s; }
+  @keyframes swing {
+    0%,100% { transform: rotate(-9deg); }
+    50% { transform: rotate(9deg); }
+  }
+  .string-line {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(180deg, transparent, var(--gold));
+  }
+
+  /* Hero text */
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    padding: 6px 22px;
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+  .arabic-main {
+    font-family: 'Amiri', serif;
+    font-size: clamp(42px, 8vw, 96px);
+    color: var(--gold-light);
+    text-shadow: 0 0 60px rgba(201,168,76,0.35), 0 2px 0 rgba(0,0,0,0.4);
+    direction: rtl;
+    line-height: 1.2;
+    animation: fadeUp 1s ease-out 0.4s both;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .english-main {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 4vw, 54px);
+    color: var(--cream);
+    letter-spacing: 2px;
+    animation: fadeUp 1s ease-out 0.6s both;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .divider-line {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 18px;
+    animation: fadeUp 1s ease-out 0.8s both;
+  }
+  .hero-sub {
+    font-size: clamp(13px, 1.8vw, 18px);
+    color: rgba(245,234,208,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeUp 1s ease-out 1s both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mosque silhouette */
+  .mosque-silhouette {
+    position: absolute;
+    bottom: 260px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.18;
+    filter: blur(0.5px);
+  }
+
+  /* Ground hill */
+  .ground-section {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 280px;
+    background: linear-gradient(180deg, #0d2b1a 0%, #081a10 100%);
+    clip-path: ellipse(58% 100% at 50% 100%);
+  }
+  .ground-glow {
+    position: absolute;
+    bottom: 240px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(45,106,79,0.6), transparent);
+    filter: blur(3px);
+  }
+
+  /* Animals row */
+  .animals-row {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    z-index: 5;
+  }
+  .animal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .animal-card svg {
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+    animation: aniBounce 2.5s ease-in-out infinite;
+  }
+  .animal-card:nth-child(1) svg { animation-delay: 0s; }
+  .animal-card:nth-child(2) svg { animation-delay: 0.3s; }
+  .animal-card:nth-child(3) svg { animation-delay: 0.6s; }
+  @keyframes aniBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animal-name {
+    font-family: 'Amiri', serif;
+    font-size: 15px;
+    color: var(--gold-light);
+    text-align: center;
+    text-shadow: 0 0 10px rgba(201,168,76,0.5);
+  }
+  .animal-name-en {
+    font-size: 11px;
+    color: rgba(245,234,208,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Scroll arrow */
+  .scroll-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.5;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 10;
+  }
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ==================== SECTION: BLESSINGS ==================== */
+  .blessings-section {
+    position: relative;
+    padding: 100px 40px;
+    background: linear-gradient(180deg, #060d1f 0%, #0a1628 50%, #0d2010 100%);
+    overflow: hidden;
+  }
+  .section-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23c9a84c07' stroke-width='0.5'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%23c9a84c05' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(30px, 5vw, 58px);
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 40px;
+  }
+  .section-heading em { color: var(--gold-light); font-style: normal; }
+
+  /* Blessing cards */
+  .blessing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 60px 0;
+  }
+  .blessing-card {
+    background: rgba(201,168,76,0.04);
+    border: 0.5px solid rgba(201,168,76,0.15);
+    padding: 40px 30px;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .blessing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .blessing-card:hover { background: rgba(201,168,76,0.08); transform: translateY(-4px); }
+  .blessing-card:hover::before { transform: scaleX(1); }
+  .blessing-icon {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 22px;
+  }
+  .blessing-title {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    direction: rtl;
+  }
+  .blessing-sub {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,234,208,0.45);
+    margin-bottom: 16px;
+  }
+  .blessing-text {
+    font-size: 15px;
+    color: rgba(245,234,208,0.65);
+    line-height: 1.7;
+  }
+
+  /* ==================== QURBANI SECTION ==================== */
+  .qurbani-section {
+    padding: 100px 40px;
+    background: var(--green-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .qurbani-section::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, #0d2010, transparent);
+  }
+  .qurbani-section::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(0deg, #060d1f, transparent);
+  }
+  .qurbani-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .qurbani-heading {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  .animals-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .animal-showcase-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 2px;
+    padding: 50px 30px 40px;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .animal-showcase-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    box-shadow: 0 0 40px rgba(201,168,76,0.06);
+  }
+  .animal-showcase-card .number {
+    position: absolute;
+    top: 18px; left: 24px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(201,168,76,0.3);
+  }
+  .showcase-animal svg {
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,0.6));
+    animation: showcaseBounce 3s ease-in-out infinite;
+  }
+  .animal-showcase-card:nth-child(2) .showcase-animal svg { animation-delay: 0.4s; }
+  .animal-showcase-card:nth-child(3) .showcase-animal svg { animation-delay: 0.8s; }
+  @keyframes showcaseBounce {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-6px) rotate(-1deg); }
+    75% { transform: translateY(-3px) rotate(1deg); }
+  }
+  .showcase-name-ar {
+    font-family: 'Amiri', serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    direction: rtl;
+    margin: 20px 0 6px;
+  }
+  .showcase-name-en {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(245,234,208,0.4);
+    margin-bottom: 20px;
+  }
+  .showcase-desc {
+    font-size: 14px;
+    color: rgba(245,234,208,0.55);
+    line-height: 1.8;
+  }
+  .gold-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    margin-top: 16px;
+  }
+
+  /* ==================== FOOTER ==================== */
+  .footer {
+    padding: 80px 40px 50px;
+    background: var(--night);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer-geo {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 10 L110 60 L60 110 L10 60Z' fill='none' stroke='%23c9a84c05' stroke-width='0.5'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+  .footer-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: var(--gold-light);
+    direction: rtl;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .footer-english {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2vw, 22px);
+    color: rgba(245,234,208,0.5);
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .footer-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 30px;
+    position: relative;
+  }
+  .footer-note {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(245,234,208,0.25);
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* Floating particles */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: particleFloat linear infinite;
+  }
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-100px) scale(1) translateX(var(--drift)); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .blessing-grid { grid-template-columns: 1fr; }
+    .animals-showcase { grid-template-columns: 1fr; }
+    .lantern-row { display: none; }
+    .mosque-silhouette { display: none; }
+    .animals-row { gap: 10px; }
+    .moon-container { right: 20px; top: 30px; }
+  }
+  @media (max-width: 500px) {
+    .animals-row { transform: translateX(-50%) scale(0.7); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Signature Bar -->
+<div style="
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: linear-gradient(180deg, rgba(6,13,31,0.95) 0%, rgba(6,13,31,0) 100%);
+  pointer-events: none;
+">
+  <!-- Signature left -->
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div style="
+      width: 1px; height: 32px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    "></div>
+    <div>
+      <div style="
+        font-family: 'Amiri', serif;
+        font-size: 22px;
+        font-style: italic;
+        color: var(--gold-light);
+        text-shadow: 0 0 20px rgba(201,168,76,0.4);
+        letter-spacing: 1px;
+        line-height: 1;
+        animation: fadeUp 1.2s ease-out 0.1s both;
+      ">Anas Malik</div>
+      <div style="
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: rgba(201,168,76,0.45);
+        margin-top: 2px;
+        animation: fadeUp 1.2s ease-out 0.3s both;
+      ">Est. 1446 AH</div>
+    </div>
+  </div>
+
+  <!-- Center decorative star -->
+  <svg width="22" height="22" viewBox="0 0 22 22" style="opacity:0.4;">
+    <polygon points="11,1 13.2,7.8 20.5,7.8 14.7,12.2 16.9,19 11,14.6 5.1,19 7.3,12.2 1.5,7.8 8.8,7.8"
+      fill="#c9a84c"/>
+  </svg>
+
+  <!-- Right label -->
+  <div style="
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.35);
+    animation: fadeUp 1.2s ease-out 0.2s both;
+  ">Eid ul Adha 2025</div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <canvas id="starCanvas"></canvas>
+  <div class="geo-overlay"></div>
+
+  <!-- Moon -->
+  <div class="moon-container">
+    <svg class="moon-svg" width="90" height="90" viewBox="0 0 90 90">
+      <defs>
+        <radialGradient id="moonGrad" cx="35%" cy="35%">
+          <stop offset="0%" stop-color="#fff8dc"/>
+          <stop offset="60%" stop-color="#ffd700"/>
+          <stop offset="100%" stop-color="#c9a000"/>
+        </radialGradient>
+      </defs>
+      <circle cx="45" cy="45" r="42" fill="url(#moonGrad)"/>
+      <circle cx="58" cy="32" r="36" fill="#060d1f"/>
+      <!-- star -->
+      <polygon points="26,22 28,28 34,28 29,32 31,38 26,34 21,38 23,32 18,28 24,28"
+        fill="#ffd700" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- Lanterns -->
+  <div class="lantern-row">
+    <!-- 6 lanterns with different colors -->
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#c1121f"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#9d0208"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#9d0208"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#1b4332"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#0d2b1a"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#0d2b1a"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#7b2d8b"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#4a0e5c"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#4a0e5c"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#c1121f"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#9d0208"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#9d0208"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#1b4332"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#0d2b1a"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#0d2b1a"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+    <div class="lantern-wrap">
+      <div class="string-line"></div>
+      <svg width="30" height="68" viewBox="0 0 30 68">
+        <rect x="5" y="8" width="20" height="36" rx="5" fill="#7b2d8b"/>
+        <rect x="9" y="8" width="4" height="36" fill="rgba(255,255,255,0.08)"/>
+        <ellipse cx="15" cy="8" rx="12" ry="4" fill="#4a0e5c"/>
+        <ellipse cx="15" cy="44" rx="12" ry="4" fill="#4a0e5c"/>
+        <rect x="12" y="2" width="6" height="8" rx="2" fill="#c9a84c"/>
+        <line x1="8" y1="44" x2="6" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="15" y1="44" x2="15" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <line x1="22" y1="44" x2="24" y2="62" stroke="#c9a84c" stroke-width="1.2"/>
+        <circle cx="15" cy="26" r="5" fill="rgba(255,200,50,0.3)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+    <span class="badge">10 Dhul Hijjah 1446 AH</span>
+    <span class="arabic-main">عيد الأضحى مبارك</span>
+    <span class="english-main">Eid ul Adha Mubarak</span>
+    <div class="divider-line"></div>
+    <span class="hero-sub">May Allah accept your sacrifices & bless your family</span>
+  </div>
+
+  <!-- Mosque -->
+  <svg class="mosque-silhouette" width="500" height="160" viewBox="0 0 500 160">
+    <ellipse cx="250" cy="80" rx="70" ry="65" fill="#0d2b1a"/>
+    <rect x="180" y="80" width="140" height="80" fill="#0d2b1a"/>
+    <ellipse cx="130" cy="100" rx="40" ry="34" fill="#0d2b1a"/>
+    <rect x="90" y="100" width="80" height="60" fill="#0d2b1a"/>
+    <ellipse cx="370" cy="100" rx="40" ry="34" fill="#0d2b1a"/>
+    <rect x="330" y="100" width="80" height="60" fill="#0d2b1a"/>
+    <rect x="32" y="44" width="18" height="116" rx="4" fill="#0d2b1a"/>
+    <ellipse cx="41" cy="44" rx="9" ry="16" fill="#0d2b1a"/>
+    <rect x="450" y="44" width="18" height="116" rx="4" fill="#0d2b1a"/>
+    <ellipse cx="459" cy="44" rx="9" ry="16" fill="#0d2b1a"/>
+    <polygon points="250,10 255,26 272,26 259,36 264,52 250,42 236,52 241,36 228,26 245,26" fill="rgba(201,168,76,0.4)"/>
+    <polygon points="41,20 44,30 54,30 46,36 49,46 41,40 33,46 36,36 28,30 38,30" fill="rgba(201,168,76,0.3)"/>
+    <polygon points="459,20 462,30 472,30 464,36 467,46 459,40 451,46 454,36 446,30 456,30" fill="rgba(201,168,76,0.3)"/>
+  </svg>
+
+  <!-- Ground -->
+  <div class="ground-section"></div>
+  <div class="ground-glow"></div>
+
+  <!-- Animals -->
+  <div class="animals-row">
+    <!-- GOAT -->
+    <div class="animal-card">
+      <svg width="110" height="120" viewBox="0 0 110 120">
+        <!-- Body -->
+        <ellipse cx="52" cy="82" rx="34" ry="22" fill="#e8d5b0"/>
+        <ellipse cx="52" cy="80" rx="30" ry="18" fill="#f0e0c0"/>
+        <!-- Head -->
+        <ellipse cx="80" cy="60" rx="17" ry="15" fill="#f0e0c0"/>
+        <!-- Snout -->
+        <ellipse cx="93" cy="66" rx="10" ry="8" fill="#d4b896"/>
+        <ellipse cx="90" cy="67.5" rx="2.5" ry="2" fill="#7a4f2a"/>
+        <ellipse cx="95.5" cy="67.5" rx="2.5" ry="2" fill="#7a4f2a"/>
+        <!-- Smile -->
+        <path d="M87 71 Q92 75 97 71" stroke="#7a4f2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- Eye -->
+        <circle cx="77" cy="56" r="4" fill="#fff"/>
+        <circle cx="78" cy="56" r="2.5" fill="#1a0800"/>
+        <circle cx="79" cy="55" r="0.9" fill="#fff"/>
+        <!-- Eyelash -->
+        <path d="M74 53 Q77 50 81 52" stroke="#5a3010" stroke-width="1" fill="none"/>
+        <!-- Ear -->
+        <ellipse cx="66" cy="53" rx="6" ry="10" fill="#d4b896" transform="rotate(-15 66 53)"/>
+        <ellipse cx="66" cy="53" rx="3" ry="6" fill="#c4a07a" transform="rotate(-15 66 53)"/>
+        <!-- Horns -->
+        <path d="M75 46 Q68 30 62 24" stroke="#8b6030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M83 44 Q83 28 80 20" stroke="#8b6030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Wool patches on body -->
+        <circle cx="36" cy="76" r="8" fill="#f8f0e0"/>
+        <circle cx="48" cy="70" r="7" fill="#f8f0e0"/>
+        <circle cx="60" cy="73" r="8" fill="#f8f0e0"/>
+        <!-- Legs -->
+        <rect x="26" y="99" width="10" height="20" rx="5" fill="#d4b896"/>
+        <rect x="40" y="101" width="10" height="18" rx="5" fill="#d4b896"/>
+        <rect x="58" y="99" width="10" height="20" rx="5" fill="#d4b896"/>
+        <rect x="72" y="101" width="10" height="18" rx="5" fill="#d4b896"/>
+        <!-- Hooves -->
+        <ellipse cx="31" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+        <ellipse cx="45" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+        <ellipse cx="63" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+        <ellipse cx="77" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+        <!-- Tail -->
+        <ellipse cx="18" cy="78" rx="6" ry="8" fill="#e8d0a0" transform="rotate(20 18 78)"/>
+        <!-- Beard -->
+        <path d="M91 74 Q94 84 89 88" stroke="#c8a878" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Flower garland -->
+        <circle cx="85" cy="47" r="5" fill="#e63946"/>
+        <circle cx="85" cy="47" r="2.5" fill="#ffd700"/>
+        <circle cx="80" cy="44" r="4" fill="#52b788"/>
+        <circle cx="80" cy="44" r="2" fill="#ffd700"/>
+      </svg>
+      <div class="animal-name">بکرا</div>
+      <div class="animal-name-en">Goat</div>
+    </div>
+
+    <!-- COW (center, larger) -->
+    <div class="animal-card">
+      <svg width="150" height="148" viewBox="0 0 150 148">
+        <!-- Body -->
+        <ellipse cx="75" cy="100" rx="52" ry="32" fill="#f0ece0"/>
+        <!-- Spots -->
+        <ellipse cx="55" cy="94" rx="14" ry="11" fill="#2d1a0e" opacity="0.45"/>
+        <ellipse cx="88" cy="108" rx="11" ry="9" fill="#2d1a0e" opacity="0.35"/>
+        <ellipse cx="40" cy="108" rx="8" ry="6" fill="#2d1a0e" opacity="0.25"/>
+        <!-- Head -->
+        <ellipse cx="108" cy="74" rx="22" ry="19" fill="#f0ece0"/>
+        <!-- Snout -->
+        <ellipse cx="126" cy="82" rx="13" ry="10" fill="#f2c8c8"/>
+        <ellipse cx="122" cy="83.5" rx="3" ry="2.5" fill="#c07070"/>
+        <ellipse cx="130" cy="83.5" rx="3" ry="2.5" fill="#c07070"/>
+        <!-- Smile -->
+        <path d="M118 88 Q126 93 134 88" stroke="#9a5050" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- Eye -->
+        <circle cx="104" cy="69" r="5.5" fill="#fff"/>
+        <circle cx="105.5" cy="69" r="3.5" fill="#1a0800"/>
+        <circle cx="107" cy="67.5" r="1.2" fill="#fff"/>
+        <!-- Eyelash -->
+        <path d="M100 65 Q104 61 109 64" stroke="#3a1a00" stroke-width="1.2" fill="none"/>
+        <!-- Ear -->
+        <ellipse cx="90" cy="65" rx="7" ry="13" fill="#e8d8c0" transform="rotate(-15 90 65)"/>
+        <ellipse cx="90" cy="65" rx="4" ry="7" fill="#f0b8b8" transform="rotate(-15 90 65)"/>
+        <!-- Horns -->
+        <path d="M100 57 Q90 36 82 28" stroke="#c8a060" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M110 55 Q112 34 109 24" stroke="#c8a060" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Legs -->
+        <rect x="30" y="126" width="13" height="22" rx="6" fill="#e0d8c8"/>
+        <rect x="48" y="130" width="13" height="18" rx="6" fill="#e0d8c8"/>
+        <rect x="80" y="126" width="13" height="22" rx="6" fill="#e0d8c8"/>
+        <rect x="98" y="130" width="13" height="18" rx="6" fill="#e0d8c8"/>
+        <!-- Hooves -->
+        <ellipse cx="36.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+        <ellipse cx="54.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+        <ellipse cx="86.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+        <ellipse cx="104.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+        <!-- Tail -->
+        <path d="M24 98 Q10 86 16 72 Q18 66 24 72" stroke="#c0b090" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="23" cy="72" rx="7" ry="9" fill="#8a7050"/>
+        <!-- Bell on neck -->
+        <rect x="105" y="86" width="14" height="16" rx="4" fill="#ffd700"/>
+        <line x1="112" y1="102" x2="112" y2="108" stroke="#c9a030" stroke-width="2"/>
+        <circle cx="112" cy="110" r="3" fill="#c9a030"/>
+        <!-- Udder -->
+        <ellipse cx="65" cy="132" rx="14" ry="7" fill="#f2c0c0" opacity="0.7"/>
+        <!-- Flower garland -->
+        <circle cx="116" cy="58" r="7" fill="#52b788"/>
+        <circle cx="116" cy="58" r="3.5" fill="#ffd700"/>
+        <circle cx="108" cy="54" r="5" fill="#e63946"/>
+        <circle cx="108" cy="54" r="2.5" fill="#ffd700"/>
+        <circle cx="124" cy="56" r="5" fill="#9b2226"/>
+        <circle cx="124" cy="56" r="2.5" fill="#ffd700"/>
+      </svg>
+      <div class="animal-name">گائے</div>
+      <div class="animal-name-en">Cow</div>
+    </div>
+
+    <!-- LAMB -->
+    <div class="animal-card">
+      <svg width="110" height="120" viewBox="0 0 110 120">
+        <!-- Fluffy body -->
+        <circle cx="52" cy="84" r="26" fill="#f8f5ee"/>
+        <circle cx="32" cy="82" r="20" fill="#f8f5ee"/>
+        <circle cx="70" cy="82" r="21" fill="#f8f5ee"/>
+        <circle cx="44" cy="72" r="18" fill="#f4f0e8"/>
+        <circle cx="62" cy="74" r="17" fill="#f4f0e8"/>
+        <circle cx="52" cy="68" r="16" fill="#f0ece0"/>
+        <!-- Head -->
+        <ellipse cx="78" cy="62" rx="16" ry="14" fill="#e8d5c0"/>
+        <!-- Snout -->
+        <ellipse cx="91" cy="68" rx="9" ry="7" fill="#d4b8a0"/>
+        <ellipse cx="88.5" cy="69" rx="2.2" ry="1.8" fill="#7a4f2a"/>
+        <ellipse cx="93.5" cy="69" rx="2.2" ry="1.8" fill="#7a4f2a"/>
+        <!-- Smile -->
+        <path d="M85 73 Q90 77 95 73" stroke="#7a4f2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- Eye -->
+        <circle cx="75" cy="58" r="3.5" fill="#fff"/>
+        <circle cx="76" cy="58" r="2.2" fill="#1a0800"/>
+        <circle cx="77" cy="57" r="0.8" fill="#fff"/>
+        <!-- Ear -->
+        <ellipse cx="65" cy="56" rx="5" ry="9" fill="#d4b8a0" transform="rotate(-10 65 56)"/>
+        <ellipse cx="65" cy="56" rx="2.5" ry="5" fill="#f0b8b8" transform="rotate(-10 65 56)"/>
+        <!-- Fluffy head -->
+        <circle cx="76" cy="50" r="10" fill="#f8f5ee"/>
+        <circle cx="83" cy="48" r="8" fill="#f8f5ee"/>
+        <circle cx="69" cy="50" r="8" fill="#f4f0e8"/>
+        <circle cx="78" cy="44" r="7" fill="#f0ece0"/>
+        <!-- Legs -->
+        <rect x="26" y="100" width="9" height="20" rx="4" fill="#d4b8a0"/>
+        <rect x="39" y="103" width="9" height="17" rx="4" fill="#d4b8a0"/>
+        <rect x="60" y="100" width="9" height="20" rx="4" fill="#d4b8a0"/>
+        <rect x="73" y="103" width="9" height="17" rx="4" fill="#d4b8a0"/>
+        <!-- Hooves -->
+        <ellipse cx="30.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+        <ellipse cx="43.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+        <ellipse cx="64.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+        <ellipse cx="77.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+        <!-- Ribbon bow -->
+        <path d="M72 72 Q76 78 80 72" stroke="#e63946" stroke-width="2.5" fill="none"/>
+        <circle cx="76" cy="78" r="3.5" fill="#e63946"/>
+        <!-- Flower -->
+        <circle cx="74" cy="46" r="5" fill="#9b2226"/>
+        <circle cx="74" cy="46" r="2.5" fill="#ffd700"/>
+        <circle cx="83" cy="44" r="4" fill="#52b788"/>
+        <circle cx="83" cy="44" r="2" fill="#ffd700"/>
+      </svg>
+      <div class="animal-name">دنبہ</div>
+      <div class="animal-name-en">Lamb</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+      <path d="M8 0v16M2 10l6 8 6-8" stroke="rgba(201,168,76,0.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== BLESSINGS SECTION ===== -->
+<section class="blessings-section">
+  <div class="section-pattern"></div>
+  <div class="section-inner">
+    <span class="section-tag">Eid Blessings</span>
+    <h2 class="section-heading">May this sacred day fill your<br>home with <em>joy & prosperity</em></h2>
+
+    <div class="blessing-grid">
+      <div class="blessing-card">
+        <div class="blessing-icon">🌙</div>
+        <div class="blessing-title">السلام عليكم</div>
+        <div class="blessing-sub">Peace Be Upon You</div>
+        <div class="blessing-text">Wishing you and your loved ones the warmth of togetherness and the light of faith on this blessed Eid.</div>
+      </div>
+      <div class="blessing-card">
+        <div class="blessing-icon">🕌</div>
+        <div class="blessing-title">تقبل الله</div>
+        <div class="blessing-sub">Taqabbal Allah</div>
+        <div class="blessing-text">May Allah accept your prayers, your sacrifice, and all your good deeds. Eid Mubarak to you and your family.</div>
+      </div>
+      <div class="blessing-card">
+        <div class="blessing-icon">⭐</div>
+        <div class="blessing-title">بارك الله فيك</div>
+        <div class="blessing-sub">May Allah Bless You</div>
+        <div class="blessing-text">May the spirit of Eid ul Adha bring you closer to Allah and fill your heart with gratitude and love.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QURBANI SECTION ===== -->
+<section class="qurbani-section">
+  <div class="qurbani-inner">
+    <div class="qurbani-heading">
+      <span class="section-tag" style="display:block;text-align:center;">Qurbani Animals</span>
+      <h2 class="section-heading" style="text-align:center;">The Sacred <em>Qurbani</em></h2>
+      <p style="text-align:center; color:rgba(245,234,208,0.5); font-size:16px; margin-top:-20px; letter-spacing:1px;">Honoring the sacrifice of Ibrahim ﷺ</p>
+    </div>
+
+    <div class="animals-showcase">
+      <!-- Goat -->
+      <div class="animal-showcase-card">
+        <div class="number">01</div>
+        <div class="showcase-animal" style="text-align:center;">
+          <svg width="140" height="150" viewBox="0 0 110 120">
+            <ellipse cx="52" cy="82" rx="34" ry="22" fill="#e8d5b0"/>
+            <ellipse cx="52" cy="80" rx="30" ry="18" fill="#f0e0c0"/>
+            <ellipse cx="80" cy="60" rx="17" ry="15" fill="#f0e0c0"/>
+            <ellipse cx="93" cy="66" rx="10" ry="8" fill="#d4b896"/>
+            <ellipse cx="90" cy="67.5" rx="2.5" ry="2" fill="#7a4f2a"/>
+            <ellipse cx="95.5" cy="67.5" rx="2.5" ry="2" fill="#7a4f2a"/>
+            <path d="M87 71 Q92 75 97 71" stroke="#7a4f2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <circle cx="77" cy="56" r="4" fill="#fff"/>
+            <circle cx="78" cy="56" r="2.5" fill="#1a0800"/>
+            <circle cx="79" cy="55" r="0.9" fill="#fff"/>
+            <path d="M74 53 Q77 50 81 52" stroke="#5a3010" stroke-width="1" fill="none"/>
+            <ellipse cx="66" cy="53" rx="6" ry="10" fill="#d4b896" transform="rotate(-15 66 53)"/>
+            <path d="M75 46 Q68 30 62 24" stroke="#8b6030" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M83 44 Q83 28 80 20" stroke="#8b6030" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="36" cy="76" r="8" fill="#f8f0e0"/>
+            <circle cx="48" cy="70" r="7" fill="#f8f0e0"/>
+            <circle cx="60" cy="73" r="8" fill="#f8f0e0"/>
+            <rect x="26" y="99" width="10" height="20" rx="5" fill="#d4b896"/>
+            <rect x="40" y="101" width="10" height="18" rx="5" fill="#d4b896"/>
+            <rect x="58" y="99" width="10" height="20" rx="5" fill="#d4b896"/>
+            <rect x="72" y="101" width="10" height="18" rx="5" fill="#d4b896"/>
+            <ellipse cx="31" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+            <ellipse cx="45" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+            <ellipse cx="63" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+            <ellipse cx="77" cy="119" rx="6" ry="3.5" fill="#4a2810"/>
+            <ellipse cx="18" cy="78" rx="6" ry="8" fill="#e8d0a0" transform="rotate(20 18 78)"/>
+            <circle cx="85" cy="47" r="5" fill="#e63946"/>
+            <circle cx="85" cy="47" r="2.5" fill="#ffd700"/>
+          </svg>
+        </div>
+        <div class="showcase-name-ar">بکرا</div>
+        <div class="showcase-name-en">Goat — Bakra</div>
+        <div class="showcase-desc">One goat or sheep represents a Qurbani for one person and their household, fulfilling the Sunnah of our beloved Prophet.</div>
+        <span class="gold-tag">1 Share = 1 Person</span>
+      </div>
+
+      <!-- Cow -->
+      <div class="animal-showcase-card">
+        <div class="number">02</div>
+        <div class="showcase-animal" style="text-align:center;">
+          <svg width="160" height="150" viewBox="0 0 150 148">
+            <ellipse cx="75" cy="100" rx="52" ry="32" fill="#f0ece0"/>
+            <ellipse cx="55" cy="94" rx="14" ry="11" fill="#2d1a0e" opacity="0.45"/>
+            <ellipse cx="88" cy="108" rx="11" ry="9" fill="#2d1a0e" opacity="0.35"/>
+            <ellipse cx="108" cy="74" rx="22" ry="19" fill="#f0ece0"/>
+            <ellipse cx="126" cy="82" rx="13" ry="10" fill="#f2c8c8"/>
+            <ellipse cx="122" cy="83.5" rx="3" ry="2.5" fill="#c07070"/>
+            <ellipse cx="130" cy="83.5" rx="3" ry="2.5" fill="#c07070"/>
+            <circle cx="104" cy="69" r="5.5" fill="#fff"/>
+            <circle cx="105.5" cy="69" r="3.5" fill="#1a0800"/>
+            <circle cx="107" cy="67.5" r="1.2" fill="#fff"/>
+            <path d="M100 65 Q104 61 109 64" stroke="#3a1a00" stroke-width="1.2" fill="none"/>
+            <ellipse cx="90" cy="65" rx="7" ry="13" fill="#e8d8c0" transform="rotate(-15 90 65)"/>
+            <path d="M100 57 Q90 36 82 28" stroke="#c8a060" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M110 55 Q112 34 109 24" stroke="#c8a060" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="30" y="126" width="13" height="22" rx="6" fill="#e0d8c8"/>
+            <rect x="48" y="130" width="13" height="18" rx="6" fill="#e0d8c8"/>
+            <rect x="80" y="126" width="13" height="22" rx="6" fill="#e0d8c8"/>
+            <rect x="98" y="130" width="13" height="18" rx="6" fill="#e0d8c8"/>
+            <ellipse cx="36.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+            <ellipse cx="54.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+            <ellipse cx="86.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+            <ellipse cx="104.5" cy="148" rx="8" ry="4.5" fill="#2d1a0e"/>
+            <rect x="105" y="86" width="14" height="16" rx="4" fill="#ffd700"/>
+            <line x1="112" y1="102" x2="112" y2="108" stroke="#c9a030" stroke-width="2"/>
+            <circle cx="112" cy="110" r="3" fill="#c9a030"/>
+            <circle cx="116" cy="58" r="7" fill="#52b788"/>
+            <circle cx="116" cy="58" r="3.5" fill="#ffd700"/>
+            <circle cx="108" cy="54" r="5" fill="#e63946"/>
+            <circle cx="108" cy="54" r="2.5" fill="#ffd700"/>
+          </svg>
+        </div>
+        <div class="showcase-name-ar">گائے</div>
+        <div class="showcase-name-en">Cow — Gaay</div>
+        <div class="showcase-desc">A cow or camel may be shared among seven people, making Qurbani accessible for larger families and communities to participate together.</div>
+        <span class="gold-tag">1 Share = 7 People</span>
+      </div>
+
+      <!-- Lamb -->
+      <div class="animal-showcase-card">
+        <div class="number">03</div>
+        <div class="showcase-animal" style="text-align:center;">
+          <svg width="140" height="150" viewBox="0 0 110 120">
+            <circle cx="52" cy="84" r="26" fill="#f8f5ee"/>
+            <circle cx="32" cy="82" r="20" fill="#f8f5ee"/>
+            <circle cx="70" cy="82" r="21" fill="#f8f5ee"/>
+            <circle cx="44" cy="72" r="18" fill="#f4f0e8"/>
+            <circle cx="62" cy="74" r="17" fill="#f4f0e8"/>
+            <ellipse cx="78" cy="62" rx="16" ry="14" fill="#e8d5c0"/>
+            <ellipse cx="91" cy="68" rx="9" ry="7" fill="#d4b8a0"/>
+            <ellipse cx="88.5" cy="69" rx="2.2" ry="1.8" fill="#7a4f2a"/>
+            <ellipse cx="93.5" cy="69" rx="2.2" ry="1.8" fill="#7a4f2a"/>
+            <path d="M85 73 Q90 77 95 73" stroke="#7a4f2a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <circle cx="75" cy="58" r="3.5" fill="#fff"/>
+            <circle cx="76" cy="58" r="2.2" fill="#1a0800"/>
+            <circle cx="77" cy="57" r="0.8" fill="#fff"/>
+            <ellipse cx="65" cy="56" rx="5" ry="9" fill="#d4b8a0" transform="rotate(-10 65 56)"/>
+            <circle cx="76" cy="50" r="10" fill="#f8f5ee"/>
+            <circle cx="83" cy="48" r="8" fill="#f8f5ee"/>
+            <circle cx="69" cy="50" r="8" fill="#f4f0e8"/>
+            <rect x="26" y="100" width="9" height="20" rx="4" fill="#d4b8a0"/>
+            <rect x="39" y="103" width="9" height="17" rx="4" fill="#d4b8a0"/>
+            <rect x="60" y="100" width="9" height="20" rx="4" fill="#d4b8a0"/>
+            <rect x="73" y="103" width="9" height="17" rx="4" fill="#d4b8a0"/>
+            <ellipse cx="30.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+            <ellipse cx="43.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+            <ellipse cx="64.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+            <ellipse cx="77.5" cy="119" rx="5.5" ry="3" fill="#4a2810"/>
+            <path d="M72 72 Q76 78 80 72" stroke="#e63946" stroke-width="2.5" fill="none"/>
+            <circle cx="76" cy="78" r="3.5" fill="#e63946"/>
+            <circle cx="74" cy="46" r="5" fill="#9b2226"/>
+            <circle cx="74" cy="46" r="2.5" fill="#ffd700"/>
+          </svg>
+        </div>
+        <div class="showcase-name-ar">دنبہ</div>
+        <div class="showcase-name-en">Lamb — Dumba</div>
+        <div class="showcase-desc">A young sheep or lamb is a noble and beloved Qurbani. Its white wool symbolizes purity and the sincerity of one's sacrifice.</div>
+        <span class="gold-tag">1 Share = 1 Person</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-geo"></div>
+  <div class="footer-arabic">عيد الأضحى مبارك</div>
+  <div class="footer-english">Eid ul Adha Mubarak — 1446 AH</div>
+  <div class="footer-divider"></div>
+  <div class="footer-note">May Allah accept from us and from you</div>
+</footer>
+
+<!-- Floating particles container -->
+<div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;"></div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursorDot.style.left=mx+'px'; cursorDot.style.top=my+'px'; });
+function animCursor() { cx+=(mx-cx)*0.12; cy+=(my-cy)*0.12; cursor.style.left=(cx-9)+'px'; cursor.style.top=(cy-9)+'px'; requestAnimationFrame(animCursor); }
+animCursor();
+
+// Star canvas
+const canvas = document.getElementById('starCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, stars=[];
+function resize() { W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+for (let i=0; i<180; i++) {
+  stars.push({
+    x: Math.random()*1, y: Math.random()*0.7,
+    r: Math.random()*1.8+0.3,
+    a: Math.random(), da: (Math.random()-0.5)*0.008,
+    speed: Math.random()*0.0002
+  });
+}
+function drawStars() {
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s => {
+    s.a += s.da; if(s.a>1||s.a<0.1) s.da*=-1;
+    s.x += s.speed; if(s.x>1) s.x=0;
+    const x=s.x*W, y=s.y*H;
+    ctx.beginPath();
+    ctx.arc(x,y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,248,220,${s.a})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Floating gold particles
+const partEl = document.getElementById('particles');
+function spawnParticle() {
+  const p = document.createElement('div');
+  const size = Math.random()*4+2;
+  const drift = (Math.random()-0.5)*120;
+  const dur = 7+Math.random()*10;
+  const delay = Math.random()*3;
+  p.className='particle';
+  p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;--drift:${drift}px;animation-duration:${dur}s;animation-delay:${delay}s;background:${Math.random()>0.5?'rgba(201,168,76,0.7)':'rgba(82,183,136,0.5)'};`;
+  partEl.appendChild(p);
+  setTimeout(()=>p.remove(),(dur+delay)*1000+500);
+}
+setInterval(spawnParticle, 800);
+for(let i=0;i<8;i++) setTimeout(spawnParticle, i*200);
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, {threshold:0.1});
+document.querySelectorAll('.blessing-card,.animal-showcase-card').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(30px)'; el.style.transition='opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
